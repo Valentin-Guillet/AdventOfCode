@@ -158,6 +158,7 @@ int main(int argc, char *argv[]) {
   }
 
   if (first_half) {
+    std::cout << "Answer : ";
     run(program, reg_A, reg_B, reg_C);
   } else {
     ans = compute_quine(program);

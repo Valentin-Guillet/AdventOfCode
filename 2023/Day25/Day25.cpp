@@ -2,6 +2,7 @@
 #include <algorithm>
 #include <fstream>
 #include <iostream>
+#include <random>
 #include <string>
 #include <unordered_map>
 #include <utility>
@@ -57,7 +58,7 @@ struct DisjointSet {
 
 int count_min_cut(size_t n, std::vector<Edge> edges) {
     while (true) {
-        std::random_shuffle(edges.begin(), edges.end());
+        std::shuffle(edges.begin(), edges.end(), std::mt19937(std::random_device()()));
 
         int cut_weights = 0;
         DisjointSet dset(n);
